@@ -129,3 +129,16 @@ if __name__ == "__main__":
     crusher = create_baseline_paper_cup_crusher()
     crusher.display_summary()
     crusher.save_to_json("automatic_paper_cup_crusher_info.json")
+
+
+
+
+
+
+
+
+
+
+https://youtu.be/1VX6MGkcZn4?si=1yUPjMH-aTXFR0iY
+
+https://youtu.be/ansARGeblZs?si=0XbQiZsh_CJVs-q2
