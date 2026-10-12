@@ -131,7 +131,7 @@ if __name__ == "__main__":
     crusher.save_to_json("automatic_paper_cup_crusher_info.json")
 
 
-<img src="sandbox:/mnt/data/automatic_paper_cup_crusher_first_table.png" alt="Automatic Paper Cup Crusher Chart">
+https://chatgpt.com/s/m_6accfe368a00819181f71584642658e4
 
 
 
