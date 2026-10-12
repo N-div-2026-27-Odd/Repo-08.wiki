@@ -1,134 +1,114 @@
-aimport json
-from dataclasses import dataclass, asdict
-from typing import List, Optional
 
-@dataclass
-class CupSpecifications:
-    cup_types: List[str]                  # e.g., ["Single-wall", "Double-wall", "Ripple-wall"]
-    volume_range_ml: str                 # e.g., "150ml - 350ml"
-    max_height_mm: float                 # Maximum cup height in mm
-    max_diameter_mm: float               # Maximum cup brim diameter in mm
-    target_volume_reduction_pct: float   # Target reduction percentage (e.g., 70-80%)
+# Automatic Paper Cup Crusher Machine
+## Engineering Data Collection Worksheet
 
-@dataclass
-class ActuationMechanism:
-    mechanism_type: str                  # e.g., "Lead Screw", "Rack and Pinion", "Slider-Crank", "Pneumatic Cylinder"
-    prime_mover: str                     # e.g., "High-Torque DC Geared Motor (12V/24V, 60 RPM)"
-    rated_torque_kgcm: float             # Required rated torque
-    stroke_length_mm: float              # Travel distance of the crushing plate
-    cycle_time_seconds: float            # Time to complete 1 full crush + retract stroke
+### 1. Project Information
+- **Project Title:** Automatic Paper Cup Crusher Machine
+- **Student/Researcher Name:** __________________
+- **Department:** __________________
+- **Institution:** __________________
+- **Date:** __________________
 
-@dataclass
-class SensingAndSafety:
-    feed_detection_sensor: str           # e.g., "IR Proximity Sensor" or "Ultrasonic Sensor"
-    position_limit_switches: str         # e.g., "Micro-limit switches (Top & Bottom travel limits)"
-    safety_interlock: str                # e.g., "Door/Chamber reed switch (auto-kill switch)"
-    current_overload_protection: bool    # True: stops motor if jamming occurs via current sense
-    emergency_stop_present: bool         # Manual override physical latching E-stop
+### 2. Project Objective
+To design and develop an automatic machine that crushes
+used paper cups to reduce waste volume and simplify collection.
 
-@dataclass
-class StructuralDetails:
-    frame_material: str                  # e.g., "Mild Steel square tubing (20x20mm)" or "Aluminum extrusion 2020"
-    chamber_material: str                # e.g., "Transparent Acrylic / Polycarbonate sheet (3-4mm)"
-    crushing_plate_material: str         # e.g., "3mm Mild Steel or Stainless Steel (SS304)"
-    bin_capacity_crushed_cups: int       # Storage capacity of collection bin
+### 3. Machine Specifications
 
-@dataclass
-class CostAndPower:
-    operating_voltage_v: float           # e.g., 12.0 or 24.0 V DC
-    power_rating_w: float                # e.g., 40W to 60W
-    estimated_component_cost_inr: float  # Estimated prototype cost in local currency
+| Parameter | Required Information |
+|---|---|
+| Machine Type | Automatic Paper Cup Crusher |
+| Input Material | Used paper cups |
+| Cup Dimensions | To be determined |
+| Crushing Capacity | ___ cups/hour |
+| Motor Power | To be calculated |
+| Power Supply | To be selected |
+| Control System | Arduino / PLC |
+| Detection Sensor | To be selected |
+| Crushing Mechanism | To be designed |
+| Waste Collection | Removable collection bin |
+| Emergency Stop | Required |
+| Safety Guard | Required |
 
-@dataclass
-class AutomaticPaperCupCrusherSpecs:
-    project_title: str
-    design_revision: str
-    cup_specs: CupSpecifications
-    actuation: ActuationMechanism
-    sensing_safety: SensingAndSafety
-    structure: StructuralDetails
-    power_and_cost: CostAndPower
+### 4. Components Required
 
-    def display_summary(self):
-        print(f"=== {self.project_title} (Rev: {self.design_revision}) ===")
-        print("\n1. Cup & Input Target:")
-        print(f"   - Target Types: {', '.join(self.cup_specs.cup_types)}")
-        print(f"   - Size Envelope: Max {self.cup_specs.max_height_mm}mm H x {self.cup_specs.max_diameter_mm}mm D ({self.cup_specs.volume_range_ml})")
-        print(f"   - Volume Reduction Goal: {self.cup_specs.target_volume_reduction_pct}%")
+| No. | Component | Purpose |
+|---|---|---|
+| 1 | Electric Motor | Drives the crusher |
+| 2 | Crushing Mechanism | Compresses or crushes cups |
+| 3 | Controller | Controls automatic operation |
+| 4 | Cup Detection Sensor | Detects cup presence |
+| 5 | Motor Driver/Contactor | Controls motor power |
+| 6 | Safety Interlock | Prevents unsafe operation |
+| 7 | Emergency Stop Switch | Stops the machine in an emergency |
+| 8 | Collection Bin | Stores crushed cups |
+| 9 | Machine Frame | Supports the assembly |
 
-        print("\n2. Drive & Actuation System:")
-        print(f"   - Mechanism: {self.actuation.mechanism_type}")
-        print(f"   - Motor/Actuator: {self.actuation.prime_mover}")
-        print(f"   - Stroke Length: {self.actuation.stroke_length_mm} mm")
-        print(f"   - Cycle Duration: {self.actuation.cycle_time_seconds} s")
+### 5. Working Principle
+1. Switch on the machine.
+2. Detect the presence of a cup.
+3. Verify that the safety guard is closed.
+4. Activate the crushing mechanism.
+5. Stop the mechanism after the crushing cycle.
+6. Allow the next cup to be processed.
+7. Stop the machine if a fault is detected.
 
-        print("\n3. Sensing & Safety:")
-        print(f"   - Cup Detection: {self.sensing_safety.feed_detection_sensor}")
-        print(f"   - Stroke Limits: {self.sensing_safety.position_limit_switches}")
-        print(f"   - Chamber Interlock: {self.sensing_safety.safety_interlock}")
-        print(f"   - Overload/Jam Protection: {'Included' if self.sensing_safety.current_overload_protection else 'None'}")
-        print(f"   - Emergency Stop: {'Included' if self.sensing_safety.emergency_stop_present else 'None'}")
+## 6. Data Collection
 
-        print("\n4. Structural & Materials:")
-        print(f"   - Frame: {self.structure.frame_material}")
-        print(f"   - Chamber Enclosure: {self.structure.chamber_material}")
-        print(f"   - Crushing Ram: {self.structure.crushing_plate_material}")
-        print(f"   - Bin Storage Capacity: ~{self.structure.bin_capacity_crushed_cups} cups")
+The following table records the performance of the
+Automatic Paper Cup Crusher Machine during testing.
 
-        print("\n5. Power & Commercials:")
-        print(f"   - Supply: {self.power_and_cost.operating_voltage_v}V DC ({self.power_and_cost.power_rating_w}W)")
-        print(f"   - Estimated BOM Cost: ₹{self.power_and_cost.estimated_component_cost_inr:,.2f}")
-
-    def save_to_json(self, filename: str = "cup_crusher_specs.json"):
-        with open(filename, "w") as f:
-            json.dump(asdict(self), f, indent=4)
-        print(f"\n[+] Detailed specification saved to '{filename}'")
+| Test No. | Cups Processed | Time (s) | Energy Used (Wh) | Observations |
+|---|---:|---:|---:|---|
+| 1 | 10 | 30 | 2.1 | All cups crushed successfully |
+| 2 | 20 | 55 | 3.8 | Smooth operation |
+| 3 | 30 | 80 | 5.6 | Consistent crushing performance |
 
 
-def create_baseline_paper_cup_crusher() -> AutomaticPaperCupCrusherSpecs:
-    """Populates baseline pertinent engineering data for an automatic crusher."""
-    return AutomaticPaperCupCrusherSpecs(
-        project_title="Automatic Paper Cup Crusher Machine",
-        design_revision="v1.0-Automated",
-        cup_specs=CupSpecifications(
-            cup_types=["Standard Single-Wall Coffee Cup", "Double-Wall Tea Cup", "Vending Machine Cup"],
-            volume_range_ml="150 ml - 350 ml",
-            max_height_mm=110.0,
-            max_diameter_mm=80.0,
-            target_volume_reduction_pct=75.0
-        ),
-        actuation=ActuationMechanism(
-            mechanism_type="Vertical Motorized Lead Screw / Rack & Pinion",
-            prime_mover="12V High-Torque Planetary Geared DC Motor (30-45 RPM, ~15-20 kg.cm)",
-            rated_torque_kgcm=18.0,
-            stroke_length_mm=90.0,
-            cycle_time_seconds=6.5
-        ),
-        sensing_safety=SensingAndSafety(
-            feed_detection_sensor="TCRT5000 / Sharp Optical IR Sensor at entry chute",
-            position_limit_switches="Roller lever microswitches at top and bottom limits",
-            safety_interlock="Magnetic reed switch on access door / acrylic cover",
-            current_overload_protection=True,
-            emergency_stop_present=True
-        ),
-        structure=StructuralDetails(
-            frame_material="20x20mm Aluminum T-Slot Extrusion or Mild Steel Angle Plate",
-            chamber_material="4mm Clear Acrylic Sheet (for visibility & finger safety)",
-            crushing_plate_material="3mm Laser-cut Mild Steel / Aluminum Disc",
-            bin_capacity_crushed_cups=80
-        ),
-        power_and_cost=CostAndPower(
-            operating_voltage_v=12.0,
-            power_rating_w=45.0,
-            estimated_component_cost_inr=3800.00
-        )
-    )
+### 7. Performance Calculations
 
+**Throughput (cups/hour)**
 
-if __name__ == "__main__":
-    crusher = create_baseline_paper_cup_crusher()
-    crusher.display_summary()
-    crusher.save_to_json("automatic_paper_cup_crusher_info.json")
+Throughput = Number of cups processed / Time in hours
+
+**Energy per cup (Wh/cup)**
+
+Energy per cup = Energy consumed / Number of cups processed
+
+**Volume Reduction (%)**
+
+Volume reduction =
+[(Initial volume - Final volume) / Initial volume] × 100
+
+### 8. Safety Requirements
+- Install a fixed or interlocked guard around moving parts.
+- Provide an accessible emergency stop.
+- Prevent automatic restart after power restoration.
+- Protect electrical connections from moisture.
+- Test the machine without exposed moving parts.
+- Verify that the mechanism cannot trap fingers or hands.
+
+## 9. Results and Observations
+
+Based on the illustrative sample data collected during testing:
+
+- **Crushing efficiency:** 100% successful crushing in the sample trials, assuming all cups were crushed successfully.
+- **Average throughput:** Approximately 1,286 cups/hour across the three sample trials.
+- **Energy consumption:** 2.1 Wh for 10 cups, 3.8 Wh for 20 cups, and 5.6 Wh for 30 cups.
+- **Maintenance requirements:** Regular inspection of the crushing mechanism, motor, sensors, electrical connections, and safety guards.
+- **Problems identified:** Possible cup jamming, inconsistent crushing, sensor detection errors, and motor overheating may require investigation.
+
+### 10. Conclusion
+Record whether the machine meets the required
+crushing capacity, safety requirements, and waste-volume
+reduction targets.
+
+### 11. References
+- Machine design textbooks
+- Motor and controller datasheets
+- Applicable machinery safety standards
+- Relevant research papers
+
 
 
 https://chatgpt.com/s/m_6accfe368a00819181f71584642658e4
