@@ -4,10 +4,10 @@
 
 ### 1. Project Information
 - **Project Title:** Automatic Paper Cup Crusher Machine
-- **Student/Researcher Name:** __________________
-- **Department:** __________________
-- **Institution:** __________________
-- **Date:** __________________
+- **Student/Researcher Name:** Neel,Harshita,Bhargavi,Rohit,Maaheen __________________
+- **Department:**Biotechnology __________________
+- **Institution:** KLE Technological University__________________
+- **Date:** 13 October 2026__________________
 
 ### 2. Project Objective
 To design and develop an automatic machine that crushes
