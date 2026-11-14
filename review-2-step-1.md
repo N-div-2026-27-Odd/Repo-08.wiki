@@ -1,4 +1,21 @@
-# Step 1: Components and Dimensions
+# 6. VIRTUAL IMPLEMENTATION
+
+This section presents the virtual implementation of the automatic paper cup crusher. It covers the 3D model, circuit diagram, flowchart and Bill of Materials of each subsystem and of the entire assembled system, followed by the mechanisms, resource specifications and the final 3D model.
+
+| Section | Title | Contents |
+|:---:|---|---|
+| 6.1 | 3D MODELING | Image of the 3D modeling of each subsystem and assembly of the entire system |
+| 6.2 | CIRCUIT DIAGRAM | Circuit diagram of each subsystem and assembly of the entire system |
+| 6.3 | FLOW CHART | Flow chart of each subsystem and assembly of the entire system |
+| 6.4 | BILLS OF MATERIALS (BOM) | BOM of each subsystem and assembly of the entire system |
+| 6.5 | MECHANISMS AND RESOURCE SPECIFICATIONS | Working mechanisms and resources used |
+| 6.6 | 3D MODEL | Final 3D model and Onshape link |
+
+
+
+
+
+# 6.1 modeling
 
 **Design 1: Automatic Roller-Based Cup Crusher**, with 2D shape of each component. All dimensions are in centimetres (cm).
 
