@@ -22,7 +22,10 @@
 
 ## 6.2 CIRCUIT DIAGRAM
 
-![Complete circuit diagram](images/6.2.4_complete_circuit.jpeg)
+![Complete circuit diagram]
+
+<img width="832" height="552" alt="Screenshot 2026-11-14 113956" src="https://github.com/user-attachments/assets/bfd24a6d-674d-48a0-89d4-d036969c4d05" />
+
 
 *Fig 6.2: Circuit diagram of the entire system.*
 
