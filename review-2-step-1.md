@@ -134,3 +134,21 @@ flowchart TD
 | **Total** | **3,810** |
 
 *Costs are approximate and the total is within the ₹4,000 budget.*
+
+## 6.5 MECHANISMS AND RESOURCE SPECIFICATIONS
+
+### 6.5.1 Mechanisms
+
+- **Feeding:** cups slide down the tapered hopper by gravity, and an IR sensor detects each cup.
+- **Crushing:** a DC geared motor turns two toothed rollers in opposite directions, which grip and crush the cup.
+- **Collection:** crushed cups drop through the perforated plate into a pull-out drawer. An IR sensor and buzzer indicate when it is full.
+
+### 6.5.2 Resource Specifications
+
+| Resource | Specification |
+|---|---|
+| Controller | ESP32 |
+| Actuator | DC geared motor with L298N driver |
+| Sensors | 2 × IR obstacle sensors |
+| Power supply | DC adapter, as per motor rating |
+| Software | Onshape (3D CAD), Tinkercad (circuit), Arduino IDE |
