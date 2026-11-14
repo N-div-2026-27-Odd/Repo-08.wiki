@@ -72,3 +72,65 @@ flowchart TD
     K -- No --> C
     K -- Yes --> L([System halted])
 ```
+
+## 6.4 BILLS OF MATERIALS (BOM)
+
+### 6.4.1 Cup Feeding System
+
+| Item | Component | Qty | Type | Specification | Cost (₹) |
+|:---:|---|:---:|---|---|---:|
+| 1 | Hopper | 1 | Custom | Tapered funnel, sheet metal / acrylic | 150 |
+| 2 | IR sensor | 1 | Standard | IR obstacle sensor, 3.3–5 V | 60 |
+| | **Subtotal** | | | | **210** |
+
+### 6.4.2 Cup Crushing System
+
+| Item | Component | Qty | Type | Specification | Cost (₹) |
+|:---:|---|:---:|---|---|---:|
+| 1 | Gear roller | 2 | Custom | Toothed roller, 3D printed | 300 |
+| 2 | Roller shaft | 2 | Standard | Steel rod | 150 |
+| 3 | Bearing | 4 | Standard | Matched to shaft diameter | 200 |
+| 4 | DC geared motor | 1 | Standard | Geared motor, rated for the supply voltage | 350 |
+| 5 | Motor mount bracket | 1 | Custom | Side bracket on frame | 100 |
+| 6 | L298N motor driver | 1 | Standard | Dual H-bridge | 180 |
+| | **Subtotal** | | | | **1,280** |
+
+### 6.4.3 Waste Collection System
+
+| Item | Component | Qty | Type | Specification | Cost (₹) |
+|:---:|---|:---:|---|---|---:|
+| 1 | Perforated guide plate | 1 | Custom | Drilled plate, as per CAD | 200 |
+| 2 | Collection drawer | 1 | Custom | Sheet metal / acrylic box | 250 |
+| 3 | Drawer handle | 1 | Standard | Metal pull handle | 40 |
+| 4 | IR sensor (bin full) | 1 | Standard | IR obstacle sensor | 60 |
+| 5 | Buzzer | 1 | Standard | Active buzzer | 20 |
+| 6 | Red LED + resistor | 1 | Standard | 5 mm LED, 220 Ω | 15 |
+| | **Subtotal** | | | | **585** |
+
+### 6.4.4 Control Panel and Frame (Common)
+
+| Item | Component | Qty | Type | Specification | Cost (₹) |
+|:---:|---|:---:|---|---|---:|
+| 1 | Main frame | 1 | Custom | Square tube frame, 3-tier | 700 |
+| 2 | Leveling feet | 4 | Standard | Rubber feet | 60 |
+| 3 | Control panel box | 1 | Custom | Side-mounted enclosure | 100 |
+| 4 | ESP32 DevKit | 1 | Standard | 30-pin ESP32 | 400 |
+| 5 | Push button (START / STOP) | 2 | Standard | Tactile switch | 20 |
+| 6 | Green LED + resistor | 1 | Standard | 5 mm LED, 220 Ω | 15 |
+| 7 | Pull-down resistor | 2 | Standard | 10 kΩ | 10 |
+| 8 | Power supply | 1 | Standard | DC adapter, as per motor rating | 250 |
+| 9 | Jumper wires | 1 set | Standard | — | 80 |
+| 10 | Fasteners | 1 set | Standard | M4 / M5 nuts and bolts | 100 |
+| | **Subtotal** | | | | **1,735** |
+
+### 6.4.5 Assembly of the Entire System (Summary)
+
+| Subsystem | Cost (₹) |
+|---|---:|
+| Cup feeding | 210 |
+| Cup crushing | 1,280 |
+| Waste collection | 585 |
+| Control panel and frame | 1,735 |
+| **Total** | **3,810** |
+
+*Costs are approximate and the total is within the ₹4,000 budget.*
