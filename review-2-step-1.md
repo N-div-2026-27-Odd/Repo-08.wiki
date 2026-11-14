@@ -19,3 +19,16 @@
 | 13 | <img width="167" height="115" alt="Screenshot 2026-11-14 104153" src="https://github.com/user-attachments/assets/ffabee8a-9208-4141-8b42-6ab88874ad12" />| IR sensor bracket | 1 | 3 × 2 × 0.2 | MS |
 | 14 | <img width="160" height="115" alt="Screenshot 2026-11-14 104202" src="https://github.com/user-attachments/assets/b2716921-cfe9-4dd4-ba6d-48a1257dc042" />| Control panel box | 1 | 8 × 6 × 4, 2 button holes Ø1.6, 2 LED holes Ø0.5 | ABS enclosure |
 | 15 | <img width="145" height="112" alt="Screenshot 2026-11-14 104210" src="https://github.com/user-attachments/assets/2f691943-1456-4f22-9a92-e16ebe6fe5fa" />| Side cover | 2 | 30 × 25 × 0.3 | Acrylic / sheet |
+
+## 6.2 CIRCUIT DIAGRAM
+
+![Complete circuit diagram](images/6.2.4_complete_circuit.jpeg)
+
+*Fig 6.2: Circuit diagram of the entire system.*
+
+| Block | Components |
+|---|---|
+| Control | ESP32 |
+| Inputs | IR sensor 1 (cup detect), IR sensor 2 (bin full), START button, STOP button |
+| Power and drive | 5 V supply, L298N motor driver, DC geared motor |
+| Outputs | Green LED (running), Red LED (bin full / fault), Buzzer |
