@@ -32,3 +32,43 @@
 | Inputs | IR sensor 1 (cup detect), IR sensor 2 (bin full), START button, STOP button |
 | Power and drive | 5 V supply, L298N motor driver, DC geared motor |
 | Outputs | Green LED (running), Red LED (bin full / fault), Buzzer |
+
+## 6.3 FLOW CHART
+
+### 6.3.1 Cup Crushing System
+
+```mermaid
+flowchart TD
+    A([Start]) --> B{START pressed and cup detected?}
+    B -- No --> B
+    B -- Yes --> C[Green LED ON]
+    C --> D[Run motor through L298N]
+    D --> E[Rollers grip and crush cup]
+    E --> F{STOP pressed or jam detected?}
+    F -- Yes --> G[Stop motor, Red LED ON]
+    F -- No --> H[Run for crush time]
+    H --> I[Stop motor]
+    G --> J([End])
+    I --> J
+```
+
+### 6.3.2 Assembly of the Entire System
+
+```mermaid
+flowchart TD
+    A([Power ON]) --> B[Initialise ESP32, sensors, motor driver]
+    B --> C{Bin full?}
+    C -- Yes --> D[Buzzer and Red LED ON, motor locked]
+    D --> C
+    C -- No --> E{START pressed?}
+    E -- No --> E
+    E -- Yes --> F{Cup detected?}
+    F -- No --> F
+    F -- Yes --> G[Green LED ON, motor ON]
+    G --> H[Cup crushed by gear rollers]
+    H --> I[Crushed cup drops into drawer]
+    I --> J[Motor OFF, Green LED OFF]
+    J --> K{STOP pressed?}
+    K -- No --> C
+    K -- Yes --> L([System halted])
+```
